@@ -1,106 +1,877 @@
+
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><title>Sitio personal - Inicio</title></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio personal - Angel Saldarriaga</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #1f2937;
+        }
+
+        /* EJERCICIO 1: TARJETA DE PERFIL */
+
+        .tarjeta {
+            background-color: white;
+            width: 340px;
+            max-width: 100%;
+            padding: 30px 20px;
+            margin: 30px auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid #0f766e;
+            background-color: #f0fdfa;
+            color: #0f766e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .tarjeta h1 {
+            font-size: 24px;
+        }
+
+        .rol {
+            color: #0f766e;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .redes a {
+            display: block;
+            background-color: #1f2937;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .redes a:hover {
+            background-color: #0f766e;
+        }
+
+        /* EJERCICIO 2: MENU RESPONSIVO */
+
+        .navbar {
+            background-color: #0f172a;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .menu a:hover {
+            color: #38bdf8;
+        }
+
+        .menu .btn-login {
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .menu .btn-login:hover {
+            background-color: #7dd3fc;
+        }
+
+        @media (max-width: 800px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+
+        /* EJERCICIO 3: CSS GRID */
+
+        .catalogo {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .producto {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .producto h3 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .producto p {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .precio {
+            font-size: 23px;
+            font-weight: bold;
+            color: #16a34a;
+            margin: 15px 0;
+        }
+
+        .producto button {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .producto button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .profesional {
+            border: 2px solid #16a34a;
+        }
+
+        @media (max-width: 340px) {
+            .catalogo {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* EJERCICIO 4: FORMULARIO */
+
+        .contenedor-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            margin: 30px auto;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .contenedor-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .campo input,
+        .campo select,
+        .campo textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            border-color: #6366f1;
+            outline: 2px solid #c7d2fe;
+        }
+
+        .campo textarea {
+            resize: vertical;
+        }
+
+        .terminos {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .contenedor-form button {
+            width: 100%;
+            padding: 12px;
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .contenedor-form button:hover {
+            background-color: #4f46e5;
+        }
+
+        /* CONTENIDO GENERAL */
+
+        .contenido {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .seccion {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .tabla-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        caption {
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0f766e;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .nota {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
 <body>
-<nav><a href="index.html">Inicio</a> | <a href="sobre-mi.html">Sobre mí</a> | <a href="contacto.html">Contacto</a> | <a href="index.html#ejercicios">Ejercicios</a></nav>
-<h1 id="inicio"> PRACTICA DE 
-    /Angel Eduardo Saldarriaga Espinoza</h1><p>Soy estudiante de Computación en la ESPAM MFL.</p>
-<h2>Sobre mí</h2><h3>Mis estudios</h3><p>Estudio Computación.</p><h3>Mis intereses</h3><p>Me gusta aprender sobre tecnología e inteligencia artificial.</p>
 
-<h1>Mi carrera</h1>
-<p>En Computación aprendemos <strong>programación</strong> y <strong>bases de datos</strong>. Considero que la práctica es <em>fundamental</em>.</p>
-<hr/>
+    <!-- MENU DE NAVEGACION -->
 
-<h2>Horario de estudio personal</h2>
+    <header class="navbar">
 
-<table border="1">
-    <caption>Horario semanal de estudio</caption>
-    <tr>
-        <th>Día</th>
-        <th>Actividad de estudio</th>
-        <th>Hora</th>
-    </tr>
-    <tr>
-        <td>Lunes</td>
-        <td>Inteligencia Artificial</td>
-        <td>14:00 - 15:00</td>
-    </tr>
-    <tr>
-        <td>Martes</td>
-        <td>Desarrollo de Software</td>
-        <td>17:00 - 18:00</td>
-    </tr>
-    <tr>
-        <td>Miércoles</td>
-        <td>Modelado y Simulación</td>
-        <td>14:00 - 15:00</td>
-    </tr>
-    <tr>
-        <td>Jueves</td>
-        <td>Base de Datos</td>
-        <td>14:00 - 15:00</td>
-    </tr>
-    <tr>
-        <td>Viernes</td>
-        <td>Prácticas de HTML</td>
-        <td>17:00 - 18:00</td>
-    </tr>
-</table>
+        <a href="index.html" class="logo">
+            AESE | Portafolio
+        </a>
 
+        <nav>
+            <ul class="menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#ejercicios">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li>
+                    <a href="#sesion" class="btn-login">
+                        Iniciar sesión
+                    </a>
+                </li>
+            </ul>
+        </nav>
 
-<h1>Listas de actividades</h1>
-<h2>Mis pasatiempos</h2>
-<ul>
-<li>Programar</li>
-<li>Ir al gimnasio</li>
-<li>Escuchar música</li>
-<li>Aprender sobre tecnología</li>
-<li>Jugar videojuegos</li>
-</ul>
-<h2>Pasos para preparar una clase</h2>
-<ol>
-<li>Revisar el tema de la clase.</li>
-<li>Buscar información y ejemplos.</li>
-<li>Preparar los materiales.</li>
-<li>Practicar los ejercicios.</li>
-</ol>
+    </header>
 
+    <main class="contenido" id="inicio">
 
-<h1 id="sitios">Mis sitios favoritos</h1>
-<p><a href="https://www.wikipedia.org/">Wikipedia</a></p>
-<p><a href="https://developer.mozilla.org/es/">MDN Web Docs</a></p>
-<p><a href="https://www.python.org/">Python</a></p>
-<p><a href="ejercicio01.html">Mi primera página</a></p>
-<p><a href="ejercicio02.html">Presentación personal</a></p>
-<p><a href="#inicio">Volver al inicio</a></p>
+        <!-- TARJETA DE PERFIL -->
 
+        <article class="tarjeta" id="perfil">
 
-<h1>Mi galería</h1>
-<img alt="Ilustración de una computadora con líneas de código" src="imagenes/computadora.png" width="250"/>
-<p>Una computadora que representa mi interés por la programación.</p>
-<img alt="Ilustración de montañas, sol y camino" src="imagenes/paisaje.png" width="250"/>
-<p>Un paisaje natural que representa mi gusto por la naturaleza.</p>
+            <div class="avatar">AESE</div>
 
-<h1>Horario de clases</h1><table border="1" cellpadding="4"><caption>Horario semanal (7 al 11 de diciembre de 2026)</caption><tr><th>Día</th><th>Asignatura</th><th>Hora</th></tr><tr><td>Lunes</td><td>Inteligencia Artificial<br/>Inglés M1</td><td>10:00–12:00<br/>16:00–18:00</td></tr><tr><td>Martes</td><td>Desarrollo de Software<br/>Base de Datos<br/>Interfaces e Interacción Humano - Computador</td><td>08:00–10:00<br/>10:00–12:00<br/>14:00–16:00</td></tr><tr><td>Miércoles</td><td>Modelado y Simulación<br/>Desarrollo de Software</td><td>08:00–10:00<br/>10:00–12:00</td></tr><tr><td>Jueves</td><td>Inteligencia Artificial<br/>Modelado y Simulación</td><td>09:00–11:00<br/>11:00–13:00</td></tr><tr><td>Viernes</td><td>Interfaces e Interacción Humano - Computador<br/>Base de Datos</td><td>09:00–11:00<br/>14:00–16:00</td></tr></table>
+            <h1>Angel Eduardo Saldarriaga Espinoza</h1>
 
-<h1 id="contacto">Formulario de contacto</h1>
-<form method="get" action="index.html#contacto">
-<label for="nombre">Nombre:</label>
-<input id="nombre" name="nombre" required="" type="text"/>
-<br/>
-<label for="correo">Correo:</label>
-<input id="correo" name="correo" required="" type="email"/>
-<br/>
-<label for="telefono">Teléfono:</label>
-<input id="telefono" name="telefono" type="tel"/>
-<br/>
-<label for="mensaje">Mensaje:</label>
-<textarea id="mensaje" name="mensaje"></textarea>
-<br/>
-<button type="submit">Enviar</button>
-</form>
-<p>Formulario de práctica: no se envían datos a un servidor.</p>
+            <p class="rol">Estudiante de Computación</p>
 
-<hr><h2 id="ejercicios">Ejercicios independientes</h2><ul><li><a href="ejercicio01.html">Ejercicio 1</a></li><li><a href="ejercicio02.html">Ejercicio 2</a></li><li><a href="ejercicio03.html">Ejercicio 3</a></li><li><a href="ejercicio04.html">Ejercicio 4</a></li><li><a href="ejercicio05.html">Ejercicio 5</a></li><li><a href="ejercicio06.html">Ejercicio 6</a></li><li><a href="ejercicio07.html">Ejercicio 7</a></li><li><a href="ejercicio08.html">Ejercicio 8</a></li><li><a href="ejercicio09/inicio.html">Ejercicio 9: menú de navegación</a></li><li><a href="index.html">Ejercicio 10: sitio personal</a></li></ul>
+            <p class="bio">
+                Soy estudiante de Computación en la ESPAM MFL.
+                Me interesa el desarrollo de software,
+                las bases de datos y la inteligencia artificial.
+            </p>
+
+            <div class="redes">
+
+                <a href="https://github.com/angelsaldarriaga0220-ux"
+                   target="_blank" rel="noopener noreferrer">
+                    Mi perfil de GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/angel-eduardo-saldarriaga-espinoza-704311223/"
+                   target="_blank" rel="noopener noreferrer">
+                    Mi perfil de LinkedIn
+                </a>
+
+                <a href="https://github.com/angelsaldarriaga0220-ux/Practica_html"
+                   target="_blank" rel="noopener noreferrer">
+                    Mi repositorio HTML
+                </a>
+
+                <a href="https://practicahtml-psi.vercel.app/"
+                   target="_blank" rel="noopener noreferrer">
+                    Mi página web en Vercel
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- PRESENTACION PERSONAL -->
+
+        <section class="seccion" id="sobre-mi">
+
+            <h2>Sobre mí</h2>
+
+            <p>
+                Soy Angel Eduardo Saldarriaga Espinoza,
+                estudiante de Computación en la ESPAM MFL.
+            </p>
+
+            <h3>Mis estudios</h3>
+
+            <p>Estudio la carrera de Computación.</p>
+
+            <h3>Mis intereses</h3>
+
+            <p>
+                Me gusta aprender sobre tecnología,
+                programación e inteligencia artificial.
+            </p>
+
+            <h3>Mi carrera</h3>
+
+            <p>
+                En Computación aprendemos
+                <strong>programación</strong> y
+                <strong>bases de datos</strong>.
+                Considero que la práctica es
+                <em>fundamental</em>.
+            </p>
+
+            <a href="sobre-mi.html">Conocer más sobre mí</a>
+
+        </section>
+
+        <!-- HORARIO DE ESTUDIO -->
+
+        <section class="seccion">
+
+            <h2>Horario de estudio personal</h2>
+
+            <div class="tabla-responsive">
+
+                <table>
+
+                    <caption>Horario semanal de estudio</caption>
+
+                    <tr>
+                        <th>Día</th>
+                        <th>Actividad de estudio</th>
+                        <th>Hora</th>
+                    </tr>
+
+                    <tr>
+                        <td>Lunes</td>
+                        <td>Inteligencia Artificial</td>
+                        <td>14:00 - 15:00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Martes</td>
+                        <td>Desarrollo de Software</td>
+                        <td>17:00 - 18:00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Miércoles</td>
+                        <td>Modelado y Simulación</td>
+                        <td>14:00 - 15:00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Jueves</td>
+                        <td>Base de Datos</td>
+                        <td>14:00 - 15:00</td>
+                    </tr>
+
+                    <tr>
+                        <td>Viernes</td>
+                        <td>Prácticas de HTML</td>
+                        <td>17:00 - 18:00</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- PASATIEMPOS Y ACTIVIDADES -->
+
+        <section class="seccion">
+
+            <h2>Mis pasatiempos</h2>
+
+            <ul>
+                <li>Programar</li>
+                <li>Ir al gimnasio</li>
+                <li>Escuchar música</li>
+                <li>Aprender sobre tecnología</li>
+                <li>Jugar videojuegos</li>
+            </ul>
+
+            <h2>Pasos para preparar una clase</h2>
+
+            <ol>
+                <li>Revisar el tema de la asignatura.</li>
+                <li>Organizar mis apuntes.</li>
+                <li>Preparar los materiales.</li>
+                <li>Practicar los ejercicios.</li>
+            </ol>
+
+        </section>
+
+        <!-- ENLACES Y GALERIA -->
+
+        <section class="seccion">
+
+            <h2>Mis sitios favoritos</h2>
+
+            <p>
+                <a href="https://www.wikipedia.org/">
+                    Wikipedia
+                </a>
+            </p>
+
+            <p>
+                <a href="https://github.com/">GitHub</a>
+            </p>
+
+            <p>
+                <a href="ejercicio02.html">
+                    Mi presentación personal
+                </a>
+            </p>
+
+            <h2>Mi galería</h2>
+
+            <a href="ejercicio06.html">
+                Ver mi galería de imágenes
+            </a>
+
+        </section>
+
+        <!-- EJERCICIO 3: PLANES DE ESTUDIO -->
+
+        <section class="seccion" id="planes">
+
+            <h2>Planes de estudio</h2>
+
+            <p class="nota">
+                Ejercicio académico de CSS Grid.
+                Los planes y precios son demostrativos.
+            </p>
+
+            <div class="catalogo">
+
+                <article class="producto">
+
+                    <div>
+                        <h3>Plan Básico</h3>
+
+                        <p>
+                            Acceso a cursos introductorios
+                            de HTML y CSS con ejercicios
+                            prácticos.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="precio">$19 / mes</div>
+                        <button type="button">Elegir Plan</button>
+                    </div>
+
+                </article>
+
+                <article class="producto profesional">
+
+                    <div>
+                        <h3>Plan Profesional</h3>
+
+                        <p>
+                            Incluye HTML, CSS avanzado,
+                            JavaScript, proyectos reales
+                            y mentorías grupales.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="precio">$39 / mes</div>
+                        <button type="button">Elegir Plan</button>
+                    </div>
+
+                </article>
+
+                <article class="producto">
+
+                    <div>
+                        <h3>Plan Empresas</h3>
+
+                        <p>
+                            Capacitación para equipos
+                            de desarrollo con seguimiento
+                            personalizado.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="precio">$99 / mes</div>
+                        <button type="button">Elegir Plan</button>
+                    </div>
+
+                </article>
+
+                <article class="producto">
+
+                    <div>
+                        <h3>Plan Estudiante</h3>
+
+                        <p>
+                            Acceso a materiales educativos
+                            y ejercicios de programación
+                            para estudiantes.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="precio">$9 / mes</div>
+                        <button type="button">Elegir Plan</button>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- EJERCICIO 4: FORMULARIO DE CONTACTO -->
+
+        <section id="contacto">
+
+            <div class="contenedor-form">
+
+                <h2>Contáctame</h2>
+
+                <form action="#contacto">
+
+                    <div class="campo">
+
+                        <label for="nombre">
+                            Nombre completo:
+                        </label>
+
+                        <input type="text"
+                               id="nombre"
+                               placeholder="Escribe tu nombre"
+                               required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="correo">
+                            Correo electrónico:
+                        </label>
+
+                        <input type="email"
+                               id="correo"
+                               placeholder="correo@ejemplo.com"
+                               required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="telefono">
+                            Teléfono:
+                        </label>
+
+                        <input type="tel"
+                               id="telefono"
+                               placeholder="Número de teléfono">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="asunto">
+                            Motivo de consulta:
+                        </label>
+
+                        <select id="asunto" required>
+
+                            <option value="">
+                                Selecciona una opción
+                            </option>
+
+                            <option value="soporte">
+                                Soporte técnico
+                            </option>
+
+                            <option value="cursos">
+                                Información de cursos
+                            </option>
+
+                            <option value="proyectos">
+                                Proyectos informáticos
+                            </option>
+
+                            <option value="otro">
+                                Otro asunto
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="mensaje">
+                            Mensaje:
+                        </label>
+
+                        <textarea id="mensaje"
+                                  rows="4"
+                                  placeholder="Escribe tu mensaje"
+                                  required></textarea>
+
+                    </div>
+
+                    <div class="terminos">
+
+                        <input type="checkbox"
+                               id="aceptar"
+                               required>
+
+                        <label for="aceptar">
+                            Acepto los términos y condiciones
+                        </label>
+
+                    </div>
+
+                    <button type="submit">
+                        Enviar mensaje
+                    </button>
+
+                </form>
+
+                <p class="nota">
+                    Formulario de práctica académica.
+                    No almacena ni envía información.
+                    Utiliza datos ficticios.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- EJERCICIOS ORIGINALES -->
+
+        <section class="seccion" id="ejercicios">
+
+            <h2>Ejercicios prácticos de HTML</h2>
+
+            <ol>
+
+                <li>
+                    <a href="ejercicio01.html">
+                        Mi primera página web
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ejercicio02.html">
+                        Presentación personal
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ejercicio03.html">
+                        Formato básico del texto
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ejercicio04.html">
+                        Listas de actividades
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ejercicio05.html">
+                        Enlaces de navegación
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ejercicio06.html">
+                        Galería de imágenes
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ejercicio07.html">
+                        Horario de clases
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ejercicio08.html">
+                        Formulario de contacto
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ejercicio09/inicio.html">
+                        Menú de navegación
+                    </a>
+                </li>
+
+                <li>
+                    <a href="index.html">
+                        Sitio web personal
+                    </a>
+                </li>
+
+            </ol>
+
+        </section>
+
+        <section class="seccion" id="sesion">
+
+            <h2>Inicio de sesión</h2>
+
+            <p>
+                Sección demostrativa del ejercicio
+                de navegación responsiva.
+            </p>
+
+        </section>
+
+        <p>
+            <a href="#inicio">Volver al inicio</a>
+        </p>
+
+    </main>
+
+    <footer>
+
+        <p>Angel Eduardo Saldarriaga Espinoza</p>
+
+        <p>Computación | ESPAM MFL</p>
+
+        <p>Desarrollo de Software - 2026</p>
+
+    </footer>
+
 </body>
 </html>
