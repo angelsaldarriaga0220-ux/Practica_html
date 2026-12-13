@@ -1,0 +1,12 @@
+PRÁCTICAS HTML
+Autor: Angel Saldarriaga
+
+Ejercicios 1–8: archivos ejercicio01.html a ejercicio08.html.
+Ejercicio 9: carpeta ejercicio09, separada para no confundir contacto.html con el proyecto final.
+Ejercicio 10: abrir index.html en la carpeta principal.
+Capturas: pendientes. El navegador del entorno de generación bloqueó la apertura de páginas locales. Abre los archivos en tu navegador y toma las capturas.
+Las imágenes de la galería son ilustraciones originales de ejemplo, no fotografías personales. Puedes reemplazarlas por tus propias imágenes si el docente exige fotos.
+Horario y datos del ejercicio 2 ficticios. Formularios sin backend.
+Los enlaces externos necesitan Internet.
+
+La página index.html reúne las actividades en orden vertical, con HTML básico. Los ejercicios independientes se conservan.
